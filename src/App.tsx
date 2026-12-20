@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ConfirmDialog } from "./components/ConfirmDialog";
 import { Modal } from "./components/Modal";
 import { TaskDetailModal } from "./components/TaskDetailModal";
@@ -42,6 +42,33 @@ function App() {
   const [form, setForm] = useState<FormState | null>(null);
   const [detailTaskId, setDetailTaskId] = useState<string | null>(null);
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (
+        event.key.toLowerCase() !== "n" ||
+        !event.metaKey ||
+        event.ctrlKey ||
+        event.altKey ||
+        event.shiftKey
+      ) {
+        return;
+      }
+
+      // WebView 側で新規ウィンドウなどが開かれないようにする。
+      event.preventDefault();
+
+      if (isLoading || form !== null || pendingDeleteId !== null) {
+        return;
+      }
+
+      setDetailTaskId(null);
+      setForm({ mode: "create" });
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [form, isLoading, pendingDeleteId]);
 
   const counts = useMemo(() => {
     let active = 0;
@@ -216,16 +243,35 @@ function App() {
             タスクを読み込んでいます…
           </div>
         ) : (
-          <TaskList
-            tasks={visibleTasks}
-            groupByPriority={sortMode === "priority"}
-            emptyTitle={emptyState.title}
-            emptyMessage={emptyState.message}
-            onToggle={toggleTask}
-            onOpen={(task) => setDetailTaskId(task.id)}
-            onEdit={openEdit}
-            onDelete={requestDelete}
-          />
+          <>
+            <TaskList
+              tasks={visibleTasks}
+              groupByPriority={sortMode === "priority"}
+              emptyTitle={emptyState.title}
+              emptyMessage={emptyState.message}
+              onToggle={toggleTask}
+              onOpen={(task) => setDetailTaskId(task.id)}
+              onEdit={openEdit}
+              onDelete={requestDelete}
+            />
+
+            <details className="shortcut-help">
+              <summary>キーボードショートカット</summary>
+              <div className="shortcut-help-panel">
+                <p className="shortcut-help-title">一覧画面で使えるショートカット</p>
+                <dl className="shortcut-list">
+                  <div>
+                    <dt className="shortcut-keys">
+                      <kbd className="shortcut-key">⌘</kbd>
+                      <span>+</span>
+                      <kbd className="shortcut-key">N</kbd>
+                    </dt>
+                    <dd>新しいタスク作成画面を表示</dd>
+                  </div>
+                </dl>
+              </div>
+            </details>
+          </>
         )}
       </main>
 

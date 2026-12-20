@@ -6,3 +6,5 @@
 "一覧画面で優先度ごとに少し隙間を空けてほしい（同じ優先度タスクの隙間より少し広げる）、優先度ごとのグループ表示でより見やすくできればそう変更して"
 "package.json の scripts セクションに \"release\": \"tauri build && cp -R src-tauri/target/release/bundle/macos/Todo\\\\ List.app /Applications/\" を追加してください。既存のスクリプトはそのまま残したまま、新しく release だけ追加してください。追加後、変更内容を確認できるように package.json の scripts 部分を表示してください。"
 "README にnpm run releaseの内容を追記して"
+"キーボードショートカットで、cmd + N で新しいタスク作成画面を表示するようにして\n一覧にキーボードショートカットの説明へのリンクを下部につけて"
+"タスク一覧の各行（TaskItemコンポーネント）で、ウィンドウ幅を狭めても縦幅が広がらないように修正してください。 原因はタスク名の右側にある「詳細」「編集」「削除」ボタンが下に回り込むことです。 タスク名は text-overflow: ellipsis で省略表示し、ボタン群は1行に固定してください。 CSS（またはCSS Modules）で実装し、ボタンのラベルは改行させないように white-space: nowrap を指定してください。"

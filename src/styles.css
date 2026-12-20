@@ -459,6 +459,122 @@ h1 {
   font-variant-numeric: tabular-nums;
 }
 
+.shortcut-help {
+  margin-top: 14px;
+  text-align: right;
+}
+
+.shortcut-help summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 2px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  list-style: none;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.shortcut-help summary::-webkit-details-marker {
+  display: none;
+}
+
+.shortcut-help summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+}
+
+.shortcut-help[open] summary::after {
+  transform: rotate(225deg);
+}
+
+.shortcut-help summary:hover {
+  color: var(--text);
+  text-decoration-color: currentColor;
+}
+
+.shortcut-help summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.shortcut-help-panel {
+  margin-top: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+
+.shortcut-help-title {
+  margin: 0 0 8px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.shortcut-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.shortcut-list > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.shortcut-list dt {
+  flex: none;
+  margin: 0;
+}
+
+.shortcut-list dd {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  text-align: right;
+}
+
+.shortcut-keys {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-subtle);
+  font-size: 11px;
+}
+
+.shortcut-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--surface-muted);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
 .task-list {
   display: grid;
   gap: 10px;
@@ -573,7 +689,7 @@ h1 {
 .task-heading {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
 }
 
@@ -594,7 +710,10 @@ h1 {
 }
 
 .task-title-button {
+  flex: 0 1 auto;
   min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   padding: 0;
   border: 0;
   background: none;
@@ -603,7 +722,8 @@ h1 {
   font-weight: 650;
   line-height: 1.45;
   text-align: left;
-  overflow-wrap: anywhere;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   cursor: pointer;
   transition: color 0.15s ease;
 }
@@ -641,6 +761,7 @@ h1 {
   display: flex;
   align-items: center;
   flex: none;
+  flex-wrap: nowrap;
   gap: 2px;
 }
 
@@ -652,6 +773,7 @@ h1 {
   color: var(--text-muted);
   font-size: 12px;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   transition:
     background-color 0.15s ease,
@@ -1179,16 +1301,6 @@ h1 {
   .add-button {
     align-self: flex-start;
     margin-top: 0;
-  }
-
-  .task-item {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-
-  .task-actions {
-    grid-column: 2;
-    justify-content: flex-start;
-    margin-top: 2px;
   }
 
   .app-footer {
