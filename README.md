@@ -61,6 +61,22 @@ DMG も作りたい場合は `bundle.targets` に `"dmg"` を追加してから�
 
 初回ビルドは Rust の依存クレートをコンパイルするため、数分かかります。
 
+## リリース
+
+macOS では、リリースビルドの作成と `/Applications` への配置をまとめて実行できます。
+
+```bash
+npm run release
+```
+
+このコマンドは次の処理を行います。
+
+1. `tauri build` でリリース用アプリをビルド
+2. `src-tauri/target/release/bundle/macos/Todo List.app` を `/Applications/` にコピー
+
+`/Applications` への書き込み権限がない場合はコピーに失敗します。その場合は、生成された
+`Todo List.app` を Finder から手動で `/Applications` に移動してください。
+
 ## データの保存先
 
 `appConfigDir()` 内の `tasks.json` を使用します（OS ごとの実際のパスは以下）。

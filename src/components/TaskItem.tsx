@@ -1,6 +1,5 @@
 import type { Task } from "../types";
 import { PRIORITY_LABELS } from "../types";
-import { formatDateTime } from "../lib/taskUtils";
 
 interface TaskItemProps {
   task: Task;
@@ -55,12 +54,6 @@ export function TaskItem({ task, onToggle, onOpen, onEdit, onDelete }: TaskItemP
         </div>
 
         {task.notes !== "" && <p className="task-notes">{task.notes}</p>}
-
-        <p className="task-meta">
-          <time dateTime={task.createdAt}>{formatDateTime(task.createdAt)}</time>
-          <span aria-hidden="true">・</span>
-          <span>優先度 {PRIORITY_LABELS[task.priority]}</span>
-        </p>
       </div>
 
       <div className="task-actions">

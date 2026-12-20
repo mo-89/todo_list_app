@@ -201,12 +201,6 @@ h1 {
   letter-spacing: -0.025em;
 }
 
-.subtitle {
-  margin: 8px 0 0;
-  color: var(--text-muted);
-  font-size: 14px;
-}
-
 .add-button {
   flex: none;
   margin-top: 8px;
@@ -284,59 +278,6 @@ h1 {
   background: var(--danger-soft);
 }
 
-/* ---------- Summary ---------- */
-
-.summary {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 16px 20px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  box-shadow: var(--shadow);
-}
-
-.summary-text {
-  display: grid;
-  gap: 2px;
-  min-width: 158px;
-}
-
-.summary-text strong {
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.summary-text span {
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.progress {
-  flex: 1;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--surface-muted);
-  overflow: hidden;
-}
-
-.progress-bar {
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, var(--accent), var(--success));
-  transition: width 0.35s ease;
-}
-
-.progress-label {
-  width: 42px;
-  text-align: right;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
-}
-
 /* ---------- Error ---------- */
 
 .error-banner {
@@ -374,7 +315,7 @@ h1 {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 14px;
-  margin: 18px 0 14px;
+  margin: 0 0 14px;
 }
 
 .segmented {
@@ -470,6 +411,54 @@ h1 {
 
 /* ---------- Task list ---------- */
 
+.priority-groups {
+  display: grid;
+  gap: 18px;
+}
+
+.priority-group {
+  min-width: 0;
+}
+
+.priority-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 2px 9px;
+  padding: 0 0 7px;
+  border-bottom: 1px solid var(--border);
+}
+
+.priority-group-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.priority-group-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--priority-bg);
+  color: var(--priority-text);
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.priority-group-count {
+  color: var(--text-subtle);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
 .task-list {
   display: grid;
   gap: 10px;
@@ -510,8 +499,7 @@ h1 {
   text-decoration-thickness: 1.5px;
 }
 
-.task-item.is-completed .task-notes,
-.task-item.is-completed .task-meta {
+.task-item.is-completed .task-notes {
   opacity: 0.72;
 }
 
@@ -645,17 +633,6 @@ h1 {
   line-height: 1.55;
   white-space: pre-line;
   overflow-wrap: anywhere;
-}
-
-.task-meta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin: 7px 0 0;
-  color: var(--text-subtle);
-  font-size: 11.5px;
-  font-variant-numeric: tabular-nums;
 }
 
 /* Actions */
@@ -1202,20 +1179,6 @@ h1 {
   .add-button {
     align-self: flex-start;
     margin-top: 0;
-  }
-
-  .summary {
-    flex-wrap: wrap;
-    row-gap: 10px;
-  }
-
-  .progress {
-    order: 3;
-    flex-basis: 100%;
-  }
-
-  .progress-label {
-    margin-left: auto;
   }
 
   .task-item {

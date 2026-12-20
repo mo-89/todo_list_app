@@ -73,9 +73,6 @@ function App() {
   const pendingDeleteTask =
     tasks.find((task) => task.id === pendingDeleteId) ?? null;
 
-  const completionRate =
-    counts.all === 0 ? 0 : Math.round((counts.completed / counts.all) * 100);
-
   const saveLabel =
     saveState === "saving"
       ? "保存中…"
@@ -133,7 +130,6 @@ function App() {
         <div className="app-header-text">
           <p className="eyebrow">Tauri + React</p>
           <h1>TODO リスト</h1>
-          <p className="subtitle">優先度つきのタスクを、ローカルにシンプルに管理。</p>
         </div>
         <button
           type="button"
@@ -155,28 +151,6 @@ function App() {
       </header>
 
       <main>
-        <section className="summary" aria-label="タスクの進捗">
-          <div className="summary-text">
-            <strong>
-              {counts.all === 0 ? "タスクなし" : `${counts.all} 件のタスク`}
-            </strong>
-            <span>
-              未完了 {counts.active} 件・完了 {counts.completed} 件
-            </span>
-          </div>
-          <div
-            className="progress"
-            role="progressbar"
-            aria-label="完了率"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={completionRate}
-          >
-            <div className="progress-bar" style={{ width: `${completionRate}%` }} />
-          </div>
-          <span className="progress-label">{completionRate}%</span>
-        </section>
-
         {error !== null && (
           <div className="error-banner" role="alert">
             <span>{error}</span>
@@ -244,6 +218,7 @@ function App() {
         ) : (
           <TaskList
             tasks={visibleTasks}
+            groupByPriority={sortMode === "priority"}
             emptyTitle={emptyState.title}
             emptyMessage={emptyState.message}
             onToggle={toggleTask}

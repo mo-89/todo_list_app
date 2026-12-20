@@ -2,3 +2,7 @@
 "usage"
 "/usage"
 "exit"
+"タスク一覧画面で、タスクごとの縦幅が広いので作成日時と優先度を文字で記載している部分は削除して。それと、画面上部にバー形式で表示している部分も不要なので削除。「優先度つきのタスクを、ローカルにシンプルに管理。」の文言も削除"
+"一覧画面で優先度ごとに少し隙間を空けてほしい（同じ優先度タスクの隙間より少し広げる）、優先度ごとのグループ表示でより見やすくできればそう変更して"
+"package.json の scripts セクションに \"release\": \"tauri build && cp -R src-tauri/target/release/bundle/macos/Todo\\\\ List.app /Applications/\" を追加してください。既存のスクリプトはそのまま残したまま、新しく release だけ追加してください。追加後、変更内容を確認できるように package.json の scripts 部分を表示してください。"
+"README にnpm run releaseの内容を追記して"

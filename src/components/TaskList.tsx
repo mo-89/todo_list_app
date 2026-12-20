@@ -1,8 +1,10 @@
 import type { Task } from "../types";
+import { PRIORITIES, PRIORITY_LABELS } from "../types";
 import { TaskItem } from "./TaskItem";
 
 interface TaskListProps {
   tasks: Task[];
+  groupByPriority: boolean;
   emptyTitle: string;
   emptyMessage: string;
   onToggle: (id: string) => void;
@@ -13,6 +15,7 @@ interface TaskListProps {
 
 export function TaskList({
   tasks,
+  groupByPriority,
   emptyTitle,
   emptyMessage,
   onToggle,
@@ -41,18 +44,55 @@ export function TaskList({
     );
   }
 
+  const renderTask = (task: Task) => (
+    <TaskItem
+      key={task.id}
+      task={task}
+      onToggle={onToggle}
+      onOpen={onOpen}
+      onEdit={onEdit}
+      onDelete={onDelete}
+    />
+  );
+
+  if (groupByPriority) {
+    return (
+      <div className="priority-groups">
+        {PRIORITIES.map((priority) => {
+          const groupTasks = tasks.filter((task) => task.priority === priority);
+          if (groupTasks.length === 0) {
+            return null;
+          }
+
+          const headingId = `priority-group-heading-${priority}`;
+          return (
+            <section
+              key={priority}
+              className={`priority-group priority-${priority}`}
+              aria-labelledby={headingId}
+            >
+              <div className="priority-group-header">
+                <h2 id={headingId} className="priority-group-title">
+                  <span className="priority-group-badge">P{priority}</span>
+                  <span>{PRIORITY_LABELS[priority]}</span>
+                </h2>
+                <span className="priority-group-count">
+                  {groupTasks.length}件
+                </span>
+              </div>
+              <ul className="task-list">
+                {groupTasks.map(renderTask)}
+              </ul>
+            </section>
+          );
+        })}
+      </div>
+    );
+  }
+
   return (
     <ul className="task-list" aria-label="タスク一覧">
-      {tasks.map((task) => (
-        <TaskItem
-          key={task.id}
-          task={task}
-          onToggle={onToggle}
-          onOpen={onOpen}
-          onEdit={onEdit}
-          onDelete={onDelete}
-        />
-      ))}
+      {tasks.map(renderTask)}
     </ul>
   );
 }
