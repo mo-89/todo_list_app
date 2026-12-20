@@ -588,7 +588,7 @@ h1 {
   grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 12px 14px;
   align-items: start;
-  padding: 14px 16px;
+  padding: 7px 16px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-left: 3px solid var(--priority-color, var(--border-strong));
@@ -747,10 +747,10 @@ h1 {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
-  margin: 5px 0 0;
+  margin: 3px 0 0;
   color: var(--text-muted);
   font-size: 13px;
-  line-height: 1.55;
+  line-height: 1.4;
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
@@ -766,7 +766,7 @@ h1 {
 }
 
 .task-action {
-  padding: 6px 8px;
+  padding: 4px 8px;
   border: 0;
   border-radius: 7px;
   background: transparent;
